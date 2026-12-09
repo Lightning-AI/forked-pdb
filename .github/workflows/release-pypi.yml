@@ -12,6 +12,7 @@ on: # Trigger the workflow on push or pull request, but only for the main branch
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: ${{ (startsWith(github.event.ref, 'refs/tags') || github.event_name == 'release') && 'release' || '' }}
 
     steps:
       - uses: actions/checkout@v4
